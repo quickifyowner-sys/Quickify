@@ -1,0 +1,359 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Store products catalog items",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 256 },
+        "category": { "type": "string", "maxLength": 64 },
+        "price": { "type": "number" },
+        "regularPrice": { "type": "number" },
+        "image": { "type": "string", "maxLength": 2048 },
+        "driveLink": { "type": "string", "maxLength": 2048 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "isActive": { "type": "boolean" },
+        "isVipEligible": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 128 },
+        "salesCount": { "type": "number" }
+      },
+      "required": ["id", "name", "category", "price"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Hero slider banners",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "title": { "type": "string", "maxLength": 256 },
+        "linkUrl": { "type": "string", "maxLength": 2048 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "imageUrl"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global website configuration settings",
+      "type": "object",
+      "properties": {
+        "websiteName": { "type": "string", "maxLength": 256 },
+        "websiteBio": { "type": "string", "maxLength": 1000 },
+        "logoUrl": { "type": "string" },
+        "metaTitle": { "type": "string", "maxLength": 500 },
+        "metaDescription": { "type": "string", "maxLength": 2000 },
+        "metaKeywords": { "type": "string", "maxLength": 2000 },
+        "noticeText": { "type": "string", "maxLength": 2000 },
+        "showNotice": { "type": "boolean" },
+        "adminPin": { "type": "string", "maxLength": 32 },
+        "socialLinks": { "type": "object" },
+        "paymentMethods": { "type": "object" },
+        "customPaymentMethods": { "type": "array" },
+        "pixelSettings": { "type": "object" },
+        "categoryImages": { "type": "object" },
+        "returningVisitorPopup": { "type": "object" }
+      }
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order purchase records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 256 },
+        "price": { "type": "number" },
+        "orderType": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 128 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "gmail": { "type": "string", "maxLength": 128 },
+        "address": { "type": "string", "maxLength": 500 },
+        "paymentMethod": { "type": "string", "maxLength": 64 },
+        "senderPhone": { "type": "string", "maxLength": 32 },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "productName", "price", "name", "whatsapp", "transactionId"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Product reviews and ratings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 128 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "maxLength": 128 },
+        "verifiedPurchase": { "type": "boolean" }
+      },
+      "required": ["id", "productId", "userName", "rating", "comment"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount promo coupons",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "maxLength": 32 },
+        "value": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 128 },
+        "usedCount": { "type": "number" }
+      },
+      "required": ["id", "code", "type", "value", "isActive"]
+    },
+    "License": {
+      "title": "License",
+      "description": "Government trade licences and certificates",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 256 },
+        "licenseNumber": { "type": "string", "maxLength": 128 },
+        "issuer": { "type": "string", "maxLength": 256 },
+        "issueDate": { "type": "string", "maxLength": 128 },
+        "image": { "type": "string" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "title", "image", "isActive"]
+    },
+    "SmsTransaction": {
+      "title": "SmsTransaction",
+      "description": "Forwarded payment SMS messages from bKash, Nagad, Rocket, Upay",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "trxId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "senderPhone": { "type": "string", "maxLength": 32 },
+        "provider": { "type": "string", "maxLength": 64 },
+        "rawMessage": { "type": "string", "maxLength": 2000 },
+        "receivedAt": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "maxLength": 32 },
+        "matchedOrderId": { "type": "string", "maxLength": 128 },
+        "simSlot": { "type": "string", "maxLength": 32 }
+      },
+      "required": ["id", "trxId", "amount", "provider", "status"]
+    },
+    "VipMember": {
+      "title": "VipMember",
+      "description": "VIP members with lifetime unlocked access to Course, eBook, and Resource products",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 128 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "maxLength": 32 },
+        "joinedAt": { "type": "string", "maxLength": 128 },
+        "membershipType": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 1000 }
+      },
+      "required": ["id", "email", "name", "status", "joinedAt"]
+    },
+    "SellSubmission": {
+      "title": "SellSubmission",
+      "description": "Submissions from users selling accounts (Gmail, social accounts, etc.)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 128 },
+        "sellerWhatsapp": { "type": "string", "maxLength": 64 },
+        "sellerEmail": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 128 },
+        "quantity": { "type": "number" },
+        "credentials": { "type": "string", "maxLength": 5000 },
+        "paymentMethod": { "type": "string", "maxLength": 64 },
+        "paymentNumber": { "type": "string", "maxLength": 64 },
+        "paymentAccountType": { "type": "string", "maxLength": 64 },
+        "accountHolderName": { "type": "string", "maxLength": 128 },
+        "askingPrice": { "type": "number" },
+        "status": { "type": "string", "maxLength": 32 },
+        "adminNote": { "type": "string", "maxLength": 1000 },
+        "paymentTrxId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "sellerName", "sellerWhatsapp", "credentials", "paymentMethod", "paymentNumber"]
+    },
+    "SellerProfile": {
+      "title": "SellerProfile",
+      "description": "Saved payout methods and seller profile settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 128 },
+        "sellerWhatsapp": { "type": "string", "maxLength": 64 },
+        "defaultPaymentMethod": { "type": "string", "maxLength": 64 },
+        "defaultPaymentNumber": { "type": "string", "maxLength": 64 },
+        "accountHolderName": { "type": "string", "maxLength": 128 },
+        "bankName": { "type": "string", "maxLength": 128 },
+        "branchName": { "type": "string", "maxLength": 128 },
+        "routingNumber": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "email"]
+    },
+    "MerchantProfile": {
+      "title": "MerchantProfile",
+      "description": "Merchant registered store profiles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 128 },
+        "pageName": { "type": "string", "maxLength": 256 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "maxLength": 32 },
+        "feePaid": { "type": "number" },
+        "paymentTxnId": { "type": "string", "maxLength": 128 },
+        "paymentMethod": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "userEmail", "pageName", "whatsapp"]
+    },
+    "MerchantSettings": {
+      "title": "MerchantSettings",
+      "description": "Global merchant system configuration",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "registrationFee": { "type": "number" },
+        "paymentInstructions": { "type": "string", "maxLength": 2000 },
+        "paymentNumbers": { "type": "object" }
+      }
+    },
+    "ResellerProfile": {
+      "title": "ResellerProfile",
+      "description": "Reseller registered profiles and applications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 128 },
+        "resellerName": { "type": "string", "maxLength": 256 },
+        "nidNumber": { "type": "string", "maxLength": 64 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "feePaid": { "type": "number" },
+        "paymentTxnId": { "type": "string", "maxLength": 128 },
+        "paymentMethod": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "userEmail", "resellerName", "nidNumber", "phone"]
+    },
+    "ResellerSettings": {
+      "title": "ResellerSettings",
+      "description": "Global reseller system configuration",
+      "type": "object",
+      "properties": {
+        "registrationFee": { "type": "number" },
+        "paymentInstructions": { "type": "string", "maxLength": 2000 },
+        "paymentNumbers": { "type": "object" }
+      }
+    },
+    "FreeApp": {
+      "title": "FreeApp",
+      "description": "Play Store style free downloadable APK apps",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 256 },
+        "developer": { "type": "string", "maxLength": 256 },
+        "developerPhone": { "type": "string", "maxLength": 64 },
+        "icon": { "type": "string" },
+        "category": { "type": "string", "maxLength": 128 },
+        "version": { "type": "string", "maxLength": 64 },
+        "fileSize": { "type": "string", "maxLength": 64 },
+        "downloadUrl": { "type": "string" },
+        "description": { "type": "string", "maxLength": 5000 },
+        "rating": { "type": "number" },
+        "ratingsCount": { "type": "number" },
+        "downloadsCount": { "type": "number" },
+        "screenshots": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "name", "downloadUrl"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Collection of all products in the store"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Collection of hero slider banners"
+    },
+    "/settings/global": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Global website settings document"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer purchase orders"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer product reviews"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount promo coupons"
+    },
+    "/licenses/{licenseId}": {
+      "schema": { "$ref": "#/entities/License" },
+      "description": "Government trade licenses and certificates"
+    },
+    "/sms_transactions/{smsId}": {
+      "schema": { "$ref": "#/entities/SmsTransaction" },
+      "description": "Forwarded payment SMS messages from SMS forwarder apps"
+    },
+    "/vip_members/{memberId}": {
+      "schema": { "$ref": "#/entities/VipMember" },
+      "description": "VIP members records"
+    },
+    "/sell_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/SellSubmission" },
+      "description": "Submissions for account sales"
+    },
+    "/seller_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/SellerProfile" },
+      "description": "Saved seller payout profiles"
+    },
+    "/merchant_settings/config": {
+      "schema": { "$ref": "#/entities/MerchantSettings" },
+      "description": "Merchant registration fee & settings"
+    },
+    "/merchant_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/MerchantProfile" },
+      "description": "Collection of merchant store profiles"
+    },
+    "/reseller_settings/config": {
+      "schema": { "$ref": "#/entities/ResellerSettings" },
+      "description": "Reseller registration fee & settings"
+    },
+    "/reseller_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/ResellerProfile" },
+      "description": "Collection of reseller profiles"
+    },
+    "/free_apps/{appId}": {
+      "schema": { "$ref": "#/entities/FreeApp" },
+      "description": "Collection of free downloadable APK apps"
+    }
+  }
+}

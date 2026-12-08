@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function() {
+        if (typeof window === 'undefined') return;
+
+        // Provide global aliases
+        if (typeof window.global === 'undefined') {
+          window.global = window;
+        }
+
+        try {
+          var nativeFetch = window.fetch;
+          var activeFetch = typeof nativeFetch === 'function' ? nativeFetch.bind(window) : nativeFetch;
+
+          function installFetchAccessor(obj) {
+            if (!obj) return;
+            try {
+              Object.defineProperty(obj, 'fetch', {
+                get: function() {
+                  return activeFetch;
+                },
+                set: function(val) {
+                  activeFetch = val;
+                },
+                configurable: true,
+                enumerable: true
+              });
+            } catch (err) {
+              // Ignore if property cannot be redefined on this specific prototype
+            }
+          }
+
+          if (typeof Window !== 'undefined' && Window.prototype) {
+            installFetchAccessor(Window.prototype);
+          }
+          installFetchAccessor(window);
+
+          var proto = Object.getPrototypeOf(window);
+          while (proto && proto !== Object.prototype) {
+            installFetchAccessor(proto);
+            proto = Object.getPrototypeOf(proto);
+          }
+
+          if (typeof globalThis !== 'undefined' && globalThis !== window) {
+            installFetchAccessor(globalThis);
+          }
+          if (typeof self !== 'undefined' && self !== window) {
+            installFetchAccessor(self);
+          }
+        } catch (e) {
+          console.warn('[Polyfill] Failed to install fetch accessor:', e);
+        }
+      })();
+    </script>
+    <meta name="facebook-domain-verification" content="79qa7ta4oq13gaz0g5whgwarukq5wz" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quickify</title>
+
+    <!-- Satoshi & Bangla Web Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,800,700,600,500,400,300&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/satoshi" />
+
+    <!-- Roadgeek 2005 Font Preload -->
+    <link rel="preload" href="/fonts/roadgeek-2005-series-em.ttf" as="font" type="font/ttf" crossorigin />
+
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="Quickify - Official Digital Store & License Keys" />
+    <meta name="description" content="Quickify - Your trusted online shop for instant digital products, e-books, courses, software, license keys, and premium gadgets." />
+    <meta name="keywords" content="Quickify, Digital Products, Courses, Software, eBooks, Premium Gadgets, Digital Shop, Instant Access" />
+    <meta name="author" content="Quickify" />
+    <meta name="theme-color" content="#4C0099" />
+
+    <!-- Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Quickify" />
+    <meta property="og:title" content="Quickify - Official Digital Store" />
+    <meta property="og:description" content="Quickify - Your trusted online shop for instant digital products, e-books, courses, software, license keys, and premium gadgets." />
+    <meta property="og:image" content="https://quickify.shop/og-image.png" />
+    <meta property="og:image:secure_url" content="https://quickify.shop/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quickify Official Logo" />
+    <meta property="og:url" content="https://quickify.shop/" />
+
+    <!-- Twitter / X Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@QuickifyOfficial" />
+    <meta name="twitter:title" content="Quickify - Official Digital Store" />
+    <meta name="twitter:description" content="Quickify - Your trusted online shop for instant digital products, e-books, courses, software, license keys, and premium gadgets." />
+    <meta name="twitter:image" content="https://quickify.shop/og-image.png" />
+    <meta name="twitter:image:alt" content="Quickify Official Logo" />
+    <meta name="twitter:url" content="https://quickify.shop/" />
+
+    <!-- Favicon, Touch Icons, and Web App Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/quickify_logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "OnlineStore",
+      "name": "Quickify",
+      "alternateName": "Quickify Shop",
+      "url": "https://quickify.shop/",
+      "logo": "https://quickify.shop/quickify_logo.svg",
+      "image": "https://quickify.shop/quickify_logo.svg",
+      "description": "Quickify - Your trusted online shop for instant digital products, e-books, courses, software, license keys, and premium gadgets.",
+      "sameAs": [
+        "https://facebook.com/QuickifyOfficial",
+        "https://tiktok.com/@quickify_shop",
+        "https://t.me/quickifyofficial",
+        "https://www.youtube.com/@quickifyshop",
+        "https://wa.me/8801875772983"
+      ],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://quickify.shop/#/?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

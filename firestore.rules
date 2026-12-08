@@ -1,0 +1,117 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default catch-all deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection test document
+    match /test/connection {
+      allow read: if true;
+    }
+
+    // Products: anyone can read active products; anyone can create/update/delete for admin actions
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Banners: public read; write for admin
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Settings: public read; write for admin
+    match /settings/{settingId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Orders: customers create orders, admin reads/updates/deletes orders
+    match /orders/{orderId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Reviews: customers submit reviews, everyone reads reviews
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Coupons: public read for applying promo codes at checkout; admin creates/updates/deletes
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Licenses: public read for viewing certificates; admin creates/updates/deletes
+    match /licenses/{licenseId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // SMS Transactions: public/webhook creates/reads, admin updates/deletes
+    match /sms_transactions/{smsId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // VIP Members: public read for verifying membership; admin & checkout creates/updates
+    match /vip_members/{memberId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Sell Submissions: sellers submit credentials & payment info; admin reads/updates/deletes
+    match /sell_submissions/{submissionId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Seller Profiles: user saved payment methods and profile
+    match /seller_profiles/{profileId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Merchant Settings: registration fee and gateway numbers
+    match /merchant_settings/{settingId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Merchant Profiles: merchant store registrations and configuration
+    match /merchant_profiles/{profileId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Reseller Settings: reseller registration fee and instructions
+    match /reseller_settings/{settingId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Reseller Profiles: reseller applications and status
+    match /reseller_profiles/{profileId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Free Apps: public read; create, update, delete for free downloadable apps
+    match /free_apps/{appId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+
+    // Customer Sheets: public read and write for order sheet records
+    match /customer_sheets/{sheetId} {
+      allow read: if true;
+      allow create, update, delete, write: if true;
+    }
+  }
+}

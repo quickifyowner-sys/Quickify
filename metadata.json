@@ -1,0 +1,8 @@
+{
+  "name": "Quickify",
+  "description": "ডিজিটাল প্রোডাক্ট সেল করার বিশ্বস্ত প্ল্যাটফর্ম - Quickify",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
